@@ -968,8 +968,15 @@ function Upload() {
           </button>
         </div>
         {busy && (
-          <div className="progress">
-            <div style={{ width: `${progress}%` }} />
+          <div className="upload-wait" role="status">
+            <LoaderCircle size={17} className="spin" />
+            <span>
+              <strong>Uploading your files…</strong>
+              <small>Keep this page open while the upload finishes.</small>
+            </span>
+            <div className="progress">
+              <div style={{ width: `${progress}%` }} />
+            </div>
           </div>
         )}
       </section>
@@ -978,6 +985,17 @@ function Upload() {
           <div className="panel-heading">
             <h2>Upload results</h2>
           </div>
+          {results.some((r) => !r.error && !r.duplicate &&
+            ["Pending", "Processing"].includes(
+              statuses.data?.items.find((d) => d.id === r.document?.id)?.status || r.document?.status || "",
+            )) && (
+            <div className="notice processing-note" role="status">
+              <LoaderCircle size={18} className="spin" />
+              <span>
+                <strong>Document processing is underway.</strong> Text extraction, OCR, and indexing can take a few minutes, especially on the first upload. You can open a document to see its progress; it’s safe to leave this page.
+              </span>
+            </div>
+          )}
           <ErrorBox message={statuses.error} />
           {results.map((r, i) => (
             <div className="upload-result" key={i}>
