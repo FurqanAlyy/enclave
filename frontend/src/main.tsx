@@ -236,7 +236,7 @@ function Workspace({ email, guest }: { email: string; guest: boolean }) {
   const initials = email.slice(0, 1).toUpperCase();
   return (
     <div className={"shell" + (compact ? " compact" : "")}>
-      <aside className={menu ? "sidebar open" : "sidebar"}>
+      <aside id="workspace-sidebar" className={menu ? "sidebar open" : "sidebar"}>
         <Wordmark />
         <nav aria-label="Workspace navigation">
           {navigation.map(([path, label, Icon], i) => (
@@ -339,8 +339,9 @@ function Workspace({ email, guest }: { email: string; guest: boolean }) {
             onClick={() => setMenu(!menu)}
             aria-expanded={menu}
             aria-label="Toggle navigation"
+            aria-controls="workspace-sidebar"
           >
-            <Menu />
+            {menu ? <X /> : <Menu />}
           </button>
           <span className="breadcrumb">
             Workspace <span>/</span>{" "}
