@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://replace-with-your-enclave-api.onrender.com/api/:path*"
+      "destination": "https://enclave-evsm.onrender.com/api/:path*"
     },
     {
       "source": "/(.*)",
