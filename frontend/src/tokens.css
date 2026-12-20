@@ -1,0 +1,32 @@
+@font-face {
+  font-family: Geist;
+  src: url(/fonts/geist-latin.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --bg: #f7f6f2;
+  --surface: #fff;
+  --ink: #252525;
+  --secondary: #777773;
+  --muted: #61615e;
+  --accent: #34465e;
+  --accent-soft: #74869b;
+  --line: #e8e6e0;
+  --subtle: #f0efea;
+  --selected: #e8edf2;
+  --success: #41634b;
+  --warn: #805c27;
+  --error: #963d39;
+  --radius: 9px;
+  --space: 16px;
+  --shadow: 0 6px 20px #2525250b;
+  font:
+    14px/1.5 Geist,
+    Inter,
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  font-variant-numeric: tabular-nums;
+}
