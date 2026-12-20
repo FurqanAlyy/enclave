@@ -35,6 +35,16 @@
 .site-header nav {
   gap: 30px;
 }
+.site-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+}
 .site-header > div {
   gap: 24px;
 }
@@ -381,15 +391,39 @@
 }
 @media (max-width: 650px) {
   .site-header {
-    height: auto;
-    flex-wrap: wrap;
-    padding: 13px 0;
-    gap: 13px;
+    height: 64px;
+    position: relative;
+    flex-wrap: nowrap;
+    gap: 10px;
   }
+  .site-menu-toggle { display: inline-flex; order: 2; margin-left: auto; }
+  .site-header > div { order: 3; }
   .site-header nav {
-    order: 3;
-    width: 100%;
-    gap: 22px;
+    display: none;
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + 1px);
+    left: 0;
+    right: 0;
+    width: auto;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 0 0 12px 12px;
+    background: var(--surface);
+    box-shadow: 0 14px 30px #20263218;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+  }
+  .site-header nav.open { display: flex; }
+  .site-header nav a { padding: 12px 8px; }
+  .site-header > div {
+    gap: 9px;
+  }
+  .site-header > div .btn {
+    padding: 8px 10px;
+    min-height: 36px;
+    font-size: 12px;
   }
   .site-header > div {
     gap: 12px;

@@ -12,6 +12,8 @@ import {
   PanelRight,
   ArrowUpRight,
   Play,
+  Menu,
+  X,
 } from "lucide-react";
 import { GuestEntry } from "./Account";
 import { Wordmark } from "./Design";
@@ -128,6 +130,7 @@ export default function Home() {
   const [guest, setGuest] = useState(false);
   const [selected, setSelected] = useState(3);
   const [feature, setFeature] = useState(0);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   useEffect(() => {
     let active = true;
     api<{ email: string | null; guest?: boolean }>("/auth/session")
@@ -147,7 +150,10 @@ export default function Home() {
     <div className="home">
       <header className="site-header">
         <Wordmark />
-        <nav aria-label="Product navigation">
+        <button className="site-menu-toggle" aria-label={mobileNavOpen ? "Close navigation" : "Open navigation"} aria-expanded={mobileNavOpen} aria-controls="product-navigation" onClick={() => setMobileNavOpen(!mobileNavOpen)}>
+          {mobileNavOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
+        <nav id="product-navigation" className={mobileNavOpen ? "open" : ""} aria-label="Product navigation">
           <a href="#product">Product</a>
           <a href="#how">How it works</a>
           <a href="#privacy">Privacy</a>
